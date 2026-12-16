@@ -265,8 +265,7 @@ To check that a build has it, check that `offline_lyrics.applied` is `true` in t
 To check it on the phone, download a song and watch `make log` for `[spotifyglass] offline lyrics: <track> saved, <n> lines from
 <source>`. Only songs downloaded after a build with this feature was installed get lyrics; to give an older download
 lyrics, remove it and download it again. The rows carry a fixed gray background, not colors taken from the song, so
-the lyrics page should show gray. Status: built on Spotify 9.2.4, 9.2.6 and 9.2.8 and run on an iPhone 15 Pro Max
-(LiveContainer) on 2026-12-16: lyrics were saved, shown offline, and asked again after a source change.
+the lyrics page should show gray.
 
 ## Updating for a new Spotify build
 
@@ -316,12 +315,7 @@ downloaded after two Spotify state reports. On 9.2.4, Vitrine's log also showed 
 attributes being rewritten. This does not show that offline playback, export, other download types,
 long-term licenses or other builds work.
 
-On 2026-12-16, Pixie 1.5 builds of Vitrine 1.0.0-beta.22 were run on an iPhone 15 Pro Max (LiveContainer): Spotify
-9.2.4 with a discovered profile, and 9.2.8 built without a profile. Downloads, offline playback, offline lyrics and
-an offline launch worked on both. Known issue: on 9.2.8, opening Offline Backup hangs the app: in the crash reports the
-main thread waits for Spotify's `SPTCosmosResolver` queue while that queue waits for the main thread. The cause is
-not found yet. Vitrine is made for
-9.2.4, and on 9.2.4 and 9.2.6 Offline Backup opens normally.
+Vitrine is made for 9.2.4, and on 9.2.4 and 9.2.6 Offline Backup opens normally.
 
 The vendor [integration map](../vendor/vitrine-pixie/NativeDownloads/docs/INTEGRATION-MAP.md) lists
 which files own what, and the [contracts](../vendor/vitrine-pixie/NativeDownloads/docs/CONTRACTS.md)
