@@ -360,7 +360,9 @@ void SGKaraokeRequestLyrics(NSString *trackID) {
     [sg_asking addObject:trackID];
     [sg_looking addObject:trackID];
     void (^answered)(SGLyricsResult *) = ^(SGLyricsResult *lyrics) {
-        [sg_looking removeObject:trackID];
+        // The look is over here, except while Pixie's saved lines are read below: the track stays in sg_looking
+        // until their callback runs, so SGKaraokeAskAgain waits for them.
+        if (lyrics.karaokeLines || local) [sg_looking removeObject:trackID];
         if (lyrics.karaokeLines) {
             [sg_asking removeObject:trackID];
             [sg_losses removeObjectForKey:trackID];
@@ -380,6 +382,7 @@ void SGKaraokeRequestLyrics(NSString *trackID) {
         // No source answered, as offline: a song Pixie downloaded has the lines saved for it, kept and credited as a
         // source's answer is. Then Spotify is asked as below (for timing, when the saved lines have none).
         if (!lyrics.karaokeLines && SGPixieSavedLines(trackID, ^(NSArray<SGKaraokeLine *> *saved, NSString *provider) {
+                [sg_looking removeObject:trackID];
                 if (saved.count && !sg_lyrics[trackID]) {
                     keep(trackID, saved);
                     SGLyricsSetCredit(trackID, provider);
@@ -389,6 +392,7 @@ void SGKaraokeRequestLyrics(NSString *trackID) {
                 if (saved.count && SGKaraokeLinesTiming(saved) != SGKaraokeTimingNone) return;
                 if (!requestFromSpotify(trackID)) announce(trackID);
             })) return;
+        [sg_looking removeObject:trackID];
         [sg_asking removeObject:trackID];
         [sg_requested removeObject:trackID];
         // Spotify is asked next, so the look goes on; with nothing to ask it with, it is over.
